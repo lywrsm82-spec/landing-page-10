@@ -1,0 +1,399 @@
+<html class="dark" dir="rtl" lang="he"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800;900&amp;family=Manrope:wght@200;300;400;500;600;700;800&amp;family=Heebo:wght@100;300;400;500;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 48;
+        }
+        .glass-card {
+            background: rgba(42, 42, 42, 0.4);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(239, 55, 55, 0.2);
+        }
+        body {
+            font-family: 'Manrope', sans-serif;
+            background-color: #0e0e0e;
+            color: #E5E2E1;
+            -webkit-tap-highlight-color: transparent;
+        }
+        h1, h2, h3, .headline-font {
+            font-family: 'Space Grotesk', 'Heebo', sans-serif;
+        }
+        .red-gold-gradient {
+            background: linear-gradient(135deg, #EF3737 0%, #E9C400 100%);
+        }
+        .premium-glow {
+            box-shadow: 0 0 30px rgba(239, 55, 55, 0.15);
+        }
+        /* Mobile Side Menu Transitions */
+        #mobile-menu {
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        #mobile-menu.active {
+            transform: translateX(0);
+        }
+        .tap-target {
+            min-height: 48px;
+            min-width: 48px;
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "error-container": "#93000a",
+                    "on-tertiary-container": "#003111",
+                    "tertiary": "#3de273",
+                    "inverse-surface": "#e5e2e1",
+                    "surface-dim": "#131313",
+                    "on-primary-fixed-variant": "#930010",
+                    "surface": "#131313",
+                    "on-surface-variant": "#e5bdb9",
+                    "inverse-on-surface": "#313030",
+                    "inverse-primary": "#be0a1a",
+                    "on-primary": "#680008",
+                    "secondary-container": "#e9c400",
+                    "secondary": "#ffe16e",
+                    "on-surface": "#e5e2e1",
+                    "on-secondary-fixed": "#221b00",
+                    "secondary-fixed": "#ffe16e",
+                    "surface-variant": "#353534",
+                    "primary-container": "#ff544e",
+                    "on-secondary-container": "#625100",
+                    "surface-container-low": "#1c1b1b",
+                    "on-error-container": "#ffdad6",
+                    "on-tertiary": "#003915",
+                    "outline": "#ac8885",
+                    "tertiary-container": "#00a74c",
+                    "on-primary-container": "#5c0006",
+                    "surface-bright": "#393939",
+                    "error": "#ffb4ab",
+                    "on-tertiary-fixed-variant": "#005322",
+                    "on-error": "#690005",
+                    "secondary-fixed-dim": "#e9c400",
+                    "tertiary-fixed-dim": "#3de273",
+                    "surface-container-high": "#2a2a2a",
+                    "outline-variant": "#5c403d",
+                    "on-background": "#e5e2e1",
+                    "surface-tint": "#ffb3ac",
+                    "surface-container": "#201f1f",
+                    "on-tertiary-fixed": "#002109",
+                    "surface-container-lowest": "#0e0e0e",
+                    "background": "#131313",
+                    "primary": "#ffb3ac",
+                    "on-primary-fixed": "#410003",
+                    "on-secondary": "#3a3000",
+                    "primary-fixed-dim": "#ffb3ac",
+                    "tertiary-fixed": "#66ff8e",
+                    "primary-fixed": "#ffdad6",
+                    "on-secondary-fixed-variant": "#544600",
+                    "surface-container-highest": "#353534"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            }
+          }
+        }
+      }
+    </script>
+</head>
+<body class="overflow-x-hidden bg-[#0e0e0e]">
+<!-- Mobile Sidebar Menu Overlay -->
+<div class="fixed inset-0 bg-black/80 z-[60] hidden backdrop-blur-sm" id="menu-overlay"></div>
+<div class="fixed top-0 right-0 h-full w-4/5 max-w-sm bg-[#131313] z-[70] translate-x-full border-l border-[#EF3737]/20 flex flex-col p-8" id="mobile-menu">
+<div class="flex justify-between items-center mb-12">
+<div class="text-2xl font-black text-[#E5E2E1] font-['Space_Grotesk'] tracking-tighter">7XL <span class="text-[#EF3737]">PREMIUM</span></div>
+<button class="text-[#E5E2E1] tap-target" id="close-menu"><span class="material-symbols-outlined text-3xl">close</span></button>
+</div>
+<nav class="flex flex-col gap-6 text-xl font-bold font-['Space_Grotesk']">
+<a class="text-[#EF3737] flex items-center gap-3" href="#"><span class="material-symbols-outlined">home</span> בית</a>
+<a class="text-[#E5E2E1] flex items-center gap-3" href="https://wa.me/972553021466"><span class="material-symbols-outlined">support_agent</span> מעבר לנציג</a>
+<a class="text-[#E5E2E1] flex items-center gap-3" href="https://download.good-game-service.com/mobile-page/7xl/en"><span class="material-symbols-outlined">download</span> הורדת האפליקציה</a>
+<a class="text-[#E5E2E1] flex items-center gap-3" href="https://7xlagents.com/registration/?agent=ag1230"><span class="material-symbols-outlined">person_add</span> הרשמה למועדון</a>
+<a class="text-[#E5E2E1] flex items-center gap-3" href="https://88agent.net"><span class="material-symbols-outlined">login</span> פורטל סוכנים</a>
+<div class="h-px bg-white/10 my-4"></div>
+<a class="text-[#E5E2E1]/60 text-base" href="#">טורנירים</a>
+<a class="text-[#E5E2E1]/60 text-base" href="#">מועדון VIP</a>
+</nav>
+</div>
+<!-- Top Navigation Shell -->
+<header class="bg-[#131313]/90 backdrop-blur-md border-b border-[#EF3737]/20 shadow-2xl sticky top-0 z-50 flex justify-between items-center w-full px-4 md:px-6 py-4">
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-[#E5E2E1] cursor-pointer tap-target" data-icon="menu" id="open-menu">menu</button>
+<div class="text-xl md:text-2xl font-black text-[#E5E2E1] font-['Space_Grotesk'] tracking-tighter">7XL <span class="text-[#EF3737]">PREMIUM</span></div>
+</div>
+<nav class="hidden lg:flex gap-8 items-center">
+<a class="font-['Space_Grotesk'] font-bold text-[#EF3737] hover:text-[#E9C400] transition-colors" href="#">בית</a>
+<a class="font-['Space_Grotesk'] font-bold text-[#E5E2E1] hover:text-[#EF3737] transition-colors" href="#">טורנירים</a>
+<a class="font-['Space_Grotesk'] font-bold text-[#E5E2E1] hover:text-[#E9C400] transition-colors" href="#">VIP</a>
+<a class="font-['Space_Grotesk'] font-bold text-[#E5E2E1] hover:text-[#EF3737] transition-colors" href="#">תמיכה</a>
+</nav>
+<div class="flex items-center gap-3">
+<div class="hidden sm:flex gap-2">
+<a class="bg-[#00a74c] text-white px-4 py-2 rounded font-bold text-sm hover:brightness-110 transition-all" href="https://wa.me/972553021466">מעבר לנציג</a>
+<a class="bg-[#EF3737] text-white px-4 py-2 rounded font-bold text-sm hover:bg-[#E9C400] hover:text-[#131313] transition-all" href="https://7xlagents.com/registration/?agent=ag1230">הרשמה</a>
+</div>
+<div class="flex gap-2">
+<a class="hidden md:block" href="https://download.good-game-service.com/mobile-page/7xl/en" target="_blank">
+<img alt="Google Play" class="h-8" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDfYw6mRyJ11c0gl2Q2BXmQ7r82jO8dQ-CzMnZduf_nZMhCyvdYakzsbV8IO6_luNkQrbwaPwLPcEf-UXAEXUNJlzxoNRauHyRHZEEz2jwdVP5Wx--4BWxVOru4tlgl4MWF3i1JnG29QwGqDpyDmUUT9od4yKwDyr6MMuz-OqjQHwRH3YW1_srv3Q1bUOw1dRKapm1ie8ksH59TSpuR61YV8HmkmEgWCTlf9TCjxCBD2Zy3TYTiqdU8QO8XYXyUyoGihz2WTP86nIE"/>
+</a>
+<a class="hidden md:block" href="https://download.good-game-service.com/mobile-page/7xl/en" target="_blank">
+<img alt="App Store" class="h-8" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwP66UWXXdxH18GwI2SnrPB8Lv4HjkXXLrINJ-pkXLUi_oXSk-1PLri_ultVaDAJlqZcgJUpi3oOP3gl94FNe4j1lvsC6t9WU2Ph1tsdAF08WRtXa8Sz3aTu4W_YjqicwClLgNxsLrdwOB4Fz5Jg8Z507IOMFLyuRmZVkSBu3ZQUouWybvSRG4myD1SOgDVJuUrLj2JAwK4QppLz1W85ry8k6OrOlTEDFemgI0PpA5RQyjninybs-5yV5m6H1gQOhsgGNImb8vEYg"/>
+</a>
+</div>
+</div>
+</header>
+<main>
+<!-- Hero Section -->
+<section class="relative min-h-[85vh] flex flex-col items-center justify-center text-center px-6 overflow-hidden">
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover opacity-40 grayscale" data-alt="moody high stakes poker table" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvAoinMUOt78qEdN93szlXYH4PK9OPnvDNP3-GE6TMRpIEKrgORaCjlvcTPVHXcmW4n4-64ojoUFOgJ2xMFn9SdgWRUY7CcJditw_J_ZXIah_2P_VJxHxwYEAG5rYCxELvtl_Nvhm0Lw4LaXdXxpJsdevnC8aPOk9ErwO92BLaxnHa0e4XZNW2nOZoUb5985XuRo_5bbb886BcoyGgYZ1DS5uxLwK-lM3xDAVsbJE7DLBlV8T_YjebhMlwe-6FFcrhGxP7ch_0kCM"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#0e0e0e] via-[#0e0e0e]/80 to-transparent"></div>
+</div>
+<div class="relative z-10 max-w-4xl pt-10">
+<h1 class="text-5xl md:text-8xl font-black font-['Space_Grotesk'] tracking-tighter text-[#E5E2E1] mb-6 leading-tight">
+                7XL <span class="text-[#E9C400]">PREMIUM</span> <br/> <span class="text-[#EF3737]">ULTIMATE POKER</span>
+</h1>
+<p class="text-lg md:text-2xl text-[#E5E2E1]/90 max-w-2xl mx-auto mb-10 leading-relaxed font-['Manrope'] px-4">
+                ברוכים הבאים למועדון הפוקר האקסקלוסיבי ביותר. חווית משחק ללא פשרות, שירות VIP וקהילה מקצוענית.
+            </p>
+<div class="mb-12 bg-[#1C1B1B]/60 backdrop-blur-xl border border-[#EF3737]/30 p-6 md:p-8 rounded-2xl premium-glow">
+<h3 class="text-[#E9C400] text-xs font-bold uppercase tracking-[0.2em] mb-6">DOWNLOAD PLATFORM</h3>
+<div class="flex flex-wrap justify-center gap-4 md:gap-8">
+<a class="transition-transform active:scale-95" href="https://download.good-game-service.com/mobile-page/7xl/en" target="_blank">
+<img alt="Windows" class="h-10 md:h-12 w-auto" src="https://lh3.googleusercontent.com/aida/ADBb0ugsq7tPyECNpuC6ZwcinD6IKwdGIBC0pDjybHUohLF4Xira9qH5r_bxYStR81tiUma3fr9kCcX9HSoJqhDB0lKCDE-5V5e5yHN_4qIUQJICbllwNXUwOYgQ-DURhvhzrToadbwH-1qvYLFzt9Q5Oq6HYlPrkP1RKNiFTABetww2TY9pKxUroASB9O_FGTIxfUm2cN2EqPaJZagyUmITSo_v1w0vjKpKGI9VgKAtRPP6MaLsp3eM7rr9UxE0ylJ3H9-VIVcfkTuHSw"/>
+</a>
+<a class="transition-transform active:scale-95" href="https://download.good-game-service.com/mobile-page/7xl/en" target="_blank">
+<img alt="App Store" class="h-10 md:h-12 w-auto" src="https://lh3.googleusercontent.com/aida/ADBb0ui6YJwEhmNiVMG41Gb5VMVbi5bjqDpgQJ7-MQLe_v-44RMD_WCVVMtREg4oOc_S6ybF0buSZKom0ggUS0YRIZauRxr30kld1YJgTgrmxc2oSjkHzRFuzkAJqG0yClaE1ZAnN2NMpS0T2hpaMmw5AcWL8lPu2uFPVakp6PB1IDmnPnPOUkcPtv8FVMzUwFNWD8MkVwnsce5UPo0LX_khXAL-jvb9E2FEFsELG-KI-RxcO0_OxPVP8Z6Pa-FLfL_rFvFrW21Kot4lhA"/>
+</a>
+<a class="transition-transform active:scale-95" href="https://download.good-game-service.com/mobile-page/7xl/en" target="_blank">
+<img alt="Google Play" class="h-10 md:h-12 w-auto" src="https://lh3.googleusercontent.com/aida/ADBb0uiZUmhsZasVc58Q-yn6eqjaWPAcNdB7aUjl2fuxEJDl5L1mh4wl9vPlV3PXG1K5nryiAWZ-vo2nlscO18LBPP0sXv2wA2VUEPJ1Rr74A3jAjEkeFQac-cu0jjpoTsUBIbLpaLI65JTaECObWHBIvfCYVs4B7NrnZUxWjWjgFwI26KYcaGd1URx4usN71GQ0nmJkleCUaH78heWkK1lxu2EUYMsiDA6TOvcWxdU6W8ryIyAKg4SchfIgXiUmzHezfpvZjvboNk1PFA"/>
+</a>
+</div>
+</div>
+<div class="flex flex-col sm:flex-row gap-4 justify-center px-4">
+<a class="bg-gradient-to-r from-[#EF3737] to-[#E9C400] text-white px-8 py-4 rounded-xl font-black text-xl hover:scale-105 transition-transform active:scale-95 shadow-[0_10px_40px_rgba(239,55,55,0.4)] flex items-center justify-center" href="https://7xlagents.com/registration/?agent=ag1230">
+                    הצטרפו עכשיו
+                </a>
+<a class="border-2 border-[#E9C400]/50 text-[#E9C400] px-8 py-4 rounded-xl font-black text-xl transition-all backdrop-blur-sm bg-black/20 flex items-center justify-center" href="https://wa.me/972553021466">
+                    דבר עם נציג
+                </a>
+</div>
+</div>
+</section>
+<!-- Features Bento Grid -->
+<section class="py-20 px-6 bg-[#0e0e0e] relative">
+<div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-[#1C1B1B] p-8 rounded-2xl border-t-4 border-[#EF3737] shadow-xl">
+<span class="material-symbols-outlined text-[#EF3737] text-5xl mb-6 block" data-icon="bolt">bolt</span>
+<h3 class="text-xl font-black mb-3 font-['Space_Grotesk'] text-[#E9C400]">Maximum Speed</h3>
+<p class="text-[#E5E2E1]/80 text-sm leading-relaxed">פלטפורמה חדישה המבטיחה משחקיות מהירה חלקה, ללא השהיות, גם בעומסים גבוהים ביותר.</p>
+</div>
+<div class="bg-[#1C1B1B] p-8 rounded-2xl border-t-4 border-[#E9C400] shadow-xl">
+<span class="material-symbols-outlined text-[#E9C400] text-5xl mb-6 block" data-icon="shield_lock" style="font-variation-settings: 'FILL' 1;">shield_lock</span>
+<h3 class="text-xl font-black mb-3 font-['Space_Grotesk'] text-[#EF3737]">High Security</h3>
+<p class="text-[#E5E2E1]/80 text-sm leading-relaxed">הגנה מלאה בעזרת מערכות ניטור מתקדמות השומרות על הכסף והמידע שלך בטוחים 24/7.</p>
+</div>
+<div class="bg-[#1C1B1B] p-8 rounded-2xl border-t-4 border-[#EF3737] shadow-xl">
+<span class="material-symbols-outlined text-[#EF3737] text-5xl mb-6 block" data-icon="support_agent">support_agent</span>
+<h3 class="text-xl font-black mb-3 font-['Space_Grotesk'] text-[#E9C400]">Support 24/6</h3>
+<p class="text-[#E5E2E1]/80 text-sm leading-relaxed">צוות המומחים שלנו זמין עבורך מסביב לשעון לכל שאלה, תקלה או בקשה, בכל שעה ביום.</p>
+</div>
+</div>
+</section>
+<!-- Game Gallery -->
+<section class="py-20 px-6 bg-[#131313]">
+<div class="max-w-7xl mx-auto">
+<div class="text-center mb-12">
+<span class="text-[#E9C400] font-bold tracking-[0.2em] uppercase text-xs mb-2 block">Premium Experience</span>
+<h2 class="text-4xl md:text-7xl font-black font-['Space_Grotesk'] tracking-tighter text-[#E5E2E1]">OUR <span class="text-[#EF3737]">GAMES</span></h2>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+<div class="group relative aspect-[3/4] overflow-hidden rounded-xl border border-white/10 shadow-lg">
+<img class="w-full h-full object-cover" data-alt="poker tournament arena" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBbn5RAGj-Wyw2oapad-sRk2rZWJ2mirwXPKKLsibjcXHMtixZvBIlsAhJUbDbaqDmKmcLlazu4373qyat7wv7GK6mWtyaPOEt2jpgKR5W3FN6sgLAJZb8CsyopwiO3CgleRaGcWkgqKCArqRGPiW33m5BMm6f0vRaYccvXn-ylvx1_4gMwG6uEE4c-yTH80vH0nC-DsR75qXNCiHPGxGtvs6NQ1sJZO9Bul0h49AOVPDQDOSSsq4dqYvI3wCKgMWR4GG5IBHGogBQ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent"></div>
+<div class="absolute bottom-4 left-4 right-4 text-center">
+<h3 class="text-lg font-black font-['Space_Grotesk'] text-[#E9C400]">Tournaments</h3>
+</div>
+</div>
+<div class="group relative aspect-[3/4] overflow-hidden rounded-xl border border-white/10 shadow-lg">
+<img class="w-full h-full object-cover" data-alt="digital poker interface" src="https://lh3.googleusercontent.com/aida-public/AB6AXuByNpFTDuocDahxUuQwCi00ko-VTbsbHVS1IS2nTgsX7R2dG8WxH6K4XaceH8-DtV5ypEtkPI7a95H18exGa7CZ64rzmN6PidNLjNjzlsu9ClS-MygxZ8STF95NBMrSfJYBweMRhiD2-5VSoKVjFh281kk6rNwWBvtL2NVGxRGubuCExpWFifEWAEU1WOcACSl1OuOpufw01hV8O8qAkFAAvngQcaUKrEx5u6S-AZ_WtlrTQcTX_dvv1LSVpOL4-mlytb7RiOL6eWw"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent"></div>
+<div class="absolute bottom-4 left-4 right-4 text-center">
+<h3 class="text-lg font-black font-['Space_Grotesk'] text-[#E9C400]">Rush &amp; Cash</h3>
+</div>
+</div>
+<div class="group relative aspect-[3/4] overflow-hidden rounded-xl border border-white/10 shadow-lg">
+<img class="w-full h-full object-cover" data-alt="omaha poker cards" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxY-aJ-Z627GMoZNcNpe3nOWDsz8AeqBSftYqKTLUrWuukeFfCgE-c22_H162IoUL24PQJlyRuPtP8EGPOnnR0a2q4QoZkmZT3FvDCRiqEnsx58cOhnoJ9tlr2Pyy6tCcH4RIgRTUY_O7TZTPspykZq9iYmAv7pAG8LAqPr3-lM75OHdAM87kKmmJYVpUGHDLihe2JcxaQihvY42aAs6nhZPjsSNyLrXJ9W42U7eIoJfJlUHovenodMITD4dhl3GVbWLcRAYgT1yY"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent"></div>
+<div class="absolute bottom-4 left-4 right-4 text-center">
+<h3 class="text-lg font-black font-['Space_Grotesk'] text-[#E9C400]">Omaha High</h3>
+</div>
+</div>
+<div class="group relative aspect-[3/4] overflow-hidden rounded-xl border border-white/10 shadow-lg">
+<img class="w-full h-full object-cover" data-alt="texas holdem layout" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDDQufnoqtfUiAjZohpIj7g4Pv7_fsxfWpPa71Ezx5wLqo1B6Dva9RKivRvvyPQhZVJ3iEG9rpfKjTuW0BcoAZTco_CynEQAURks7ETsYFyrxkPYxYUZTvk-Af9sm_aUqrSVWsPaDudzKmNtV5kdRa1COsapJD7GZ-5FGyt7gq79iq8wAbl12paft0MPbYDwJ3wjizFvTu9nE0s5u2tP-GH4ACemSj0A6Qta07Rf-olYB3-bAN6Dn_KZ-MeS9KGzJU6K2CysRw-Ix8"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent"></div>
+<div class="absolute bottom-4 left-4 right-4 text-center">
+<h3 class="text-lg font-black font-['Space_Grotesk'] text-[#E9C400]">Texas Hold'em</h3>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- VIP Club -->
+<section class="py-24 px-6 bg-[#0e0e0e] relative overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-b from-[#EF3737]/10 to-transparent"></div>
+<div class="max-w-7xl mx-auto flex flex-col md:flex-row gap-12 items-center relative z-10">
+<div class="w-full md:w-1/2">
+<img class="w-full max-w-sm mx-auto drop-shadow-[0_20px_80px_rgba(233,196,0,0.4)]" data-alt="VIP membership card" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDW9CevkI6ATnntoxJit-2kqDxL0Q8l1PtN20rQ24ldS-6OfYkB6bBPm66lidYqswYAK6AU-Zfwe4-iPwIHWz3mVwd_zzDBQynN8nI8aYgAkMcnJmJBbN9mVjweLfsdfYFKV71KZctBWoYmiMWvTpsgWeJNPareitco17KdZ1Xw_HYVJYDxIqv3Gaqhs_4jVBU6tIcIFQV_avEChnAbnWrJ6CDHVjjxNUrMHbCYw6k1aGolizuVLVU1U8HHgYWWceekH6pLex73Rek"/>
+</div>
+<div class="w-full md:w-1/2 text-right">
+<span class="bg-[#EF3737] text-white px-4 py-1.5 font-black text-[10px] tracking-widest uppercase rounded-full mb-6 inline-block">Exclusive Membership</span>
+<h2 class="text-6xl md:text-8xl font-black font-['Space_Grotesk'] text-[#E9C400] mb-6 leading-tight">VIP CLUB</h2>
+<p class="text-xl text-[#E5E2E1] mb-8 leading-relaxed font-bold">הצטרפו למועדון היוקרה של 7XL Premium ותיהנו מהטבות בלעדיות רק למקצוענים.</p>
+<ul class="space-y-4 mb-10">
+<li class="flex items-center justify-end gap-3">
+<span class="text-lg font-black text-[#E5E2E1]">מנהל חשבון אישי זמין 24/7</span>
+<span class="material-symbols-outlined text-[#E9C400]" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</li>
+<li class="flex items-center justify-end gap-3">
+<span class="text-lg font-black text-[#E5E2E1]">החזרי Rakeback גבוהים במיוחד</span>
+<span class="material-symbols-outlined text-[#E9C400]" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</li>
+</ul>
+<a class="w-full md:w-auto inline-block bg-[#E9C400] text-[#131313] px-12 py-5 rounded-xl font-black text-xl hover:bg-[#EF3737] hover:text-white active:scale-95 transition-all text-center" href="https://wa.me/972553021466">
+                    להצטרפות למועדון ה-VIP
+                </a>
+</div>
+</div>
+</section>
+<!-- Registration & QR -->
+<section class="py-24 px-6 bg-[#131313] relative overflow-hidden">
+<div class="max-w-4xl mx-auto bg-gradient-to-br from-[#1C1B1B] to-[#0e0e0e] rounded-3xl p-8 md:p-12 shadow-2xl border border-white/5">
+<div class="text-center mb-10">
+<h2 class="text-4xl font-black font-['Space_Grotesk'] mb-4 text-[#E9C400]">פתיחת חשבון חדש</h2>
+<p class="text-[#E5E2E1]/80 text-lg leading-relaxed">הירשמו עכשיו ותיהנו מחבילת הטבות <span class="text-[#EF3737] font-black">VIP</span> בלעדית.</p>
+</div>
+<div class="flex flex-col md:flex-row gap-10 items-center mb-10">
+<div class="w-full md:w-1/2 text-center">
+<label class="block text-xs font-black text-[#E9C400]/60 mb-3 uppercase tracking-widest">Referral Code</label>
+<div class="bg-[#0e0e0e] border-2 border-[#EF3737]/30 py-6 rounded-2xl text-4xl md:text-5xl font-black tracking-widest text-[#EF3737] mb-4">
+                        ag1230
+                    </div>
+<a class="text-[#E9C400] font-bold text-sm underline underline-offset-4 decoration-[#E9C400]/30 hover:text-[#EF3737] transition-colors" href="https://88agent.net">פורטל סוכנים / כניסה למערכת</a>
+</div>
+<div class="w-full md:w-1/2 flex flex-col items-center">
+<div class="p-4 bg-white rounded-2xl mb-4 shadow-2xl">
+<!-- Replaced Image 10 with direct QR logic for wa.me/972553021464 -->
+<img alt="WhatsApp QR" class="w-40 h-40 md:w-48 md:h-48" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDksuSdJuoGVFTYAbF65EXkitwme0pnCPTXNLap35gfmlfIx6H3n6hAogfn1CPmY6f9-gRB-a9yLJK_S23LrKkI49jOay-m-NOmK0Zyi7Ams5qvpDaRnCYYuVP9fuNIqqj1aHSFNvaAfxVNJPhkBy_i3WFIZlh_gxS7mLQlEx7Wwv9lOMv8QwzAp7sDEGnBcK_SS-ckka7UrC6ywwgfPLYWemaQtqtLTz5ysRcXLrGSrM9jL1M2Z410fzq0dBhdBtMQdXCGw0KIZ3Q"/>
+</div>
+<span class="text-[#E5E2E1]/60 text-xs font-bold">סרקו לקבלת תמיכה ישירה</span>
+</div>
+</div>
+<a class="w-full block bg-gradient-to-r from-[#EF3737] to-[#FF544E] text-white py-6 rounded-2xl font-black text-2xl hover:brightness-110 active:scale-[0.98] transition-all shadow-xl text-center" href="https://7xlagents.com/registration/?agent=ag1230">
+                מעבר לטופס הרשמה
+            </a>
+</div>
+</section>
+<!-- Support Lines -->
+<section class="py-16 px-6 bg-[#0e0e0e]">
+<div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-4">
+<a class="bg-[#1C1B1B] p-6 rounded-2xl flex items-center gap-6 border-l-4 border-[#EF3737] active:bg-[#2A2A2A] transition-colors" href="tel:0553021464">
+<div class="w-14 h-14 bg-[#EF3737] rounded-full flex items-center justify-center text-white shrink-0">
+<span class="material-symbols-outlined text-2xl">call</span>
+</div>
+<div>
+<span class="text-[#E9C400] text-[10px] font-black uppercase tracking-widest block mb-1">Support Line 1</span>
+<div class="text-2xl font-black font-['Space_Grotesk'] text-[#E5E2E1]">055-302-1464</div>
+</div>
+</a>
+<a class="bg-[#1C1B1B] p-6 rounded-2xl flex items-center gap-6 border-l-4 border-[#E9C400] active:bg-[#2A2A2A] transition-colors" href="tel:0553021466">
+<div class="w-14 h-14 bg-[#E9C400] rounded-full flex items-center justify-center text-[#131313] shrink-0">
+<span class="material-symbols-outlined text-2xl">call</span>
+</div>
+<div>
+<span class="text-[#EF3737] text-[10px] font-black uppercase tracking-widest block mb-1">Support Line 2</span>
+<div class="text-2xl font-black font-['Space_Grotesk'] text-[#E5E2E1]">055-302-1466</div>
+</div>
+</a>
+</div>
+</section>
+</main>
+<footer class="w-full py-16 px-6 flex flex-col items-center gap-10 border-t border-white/5 bg-[#0e0e0e] mb-20">
+<div class="text-[#E5E2E1] font-black text-3xl font-['Space_Grotesk'] tracking-tighter">7XL <span class="text-[#EF3737]">PREMIUM</span></div>
+<div class="flex flex-wrap justify-center gap-6">
+<a class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center border border-white/10 active:border-[#E9C400]" href="https://www.instagram.com/7xl_premium?igsh=MTM0MHo0OXU5dDBuZw%3D%3D&amp;utm_source=qr" target="_blank">
+<img alt="Instagram" class="w-5 h-5 opacity-80" src="https://lh3.googleusercontent.com/aida/ADBb0uj9iK7mK9T3gDRGtAP0kvWQwCIYOVCPg6wvAX3EdMHHg_K47_LtDYPUcLTXBvf4jR7LGp8tyebsXu9SAeKVGKaeiXVthM8nQ_byp6fg8QtZJEArDRTG0PgeG2MNWvkO9zG4Y_m-VXi65wc97WzXSXYD6HSDShVU0uI37OjbFvgOgxZJUH-nB8vhWIjlvCvZW1iyS3a3JAThARv0vbuvLZRaSB5gUs6E5AebSXUUvxKGjUI_pVOPmHVnrkk-DSj2b76jfna9fsSgHA"/>
+</a>
+<a class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center border border-white/10 active:border-[#E9C400]" href="https://www.facebook.com/share/1L8J7jDpJ2/?mibextid=wwXIfr" target="_blank">
+<img alt="Facebook" class="w-5 h-5 opacity-80" src="https://lh3.googleusercontent.com/aida/ADBb0uhWOiedsixgo0C7G_lJhKBN4B9JbwArCw4t8AZ7p906T67mVHMM1gEPxx3wf0v0TX0sCjn1fjbvMSzTfBeSjA6TZMW1LHD-2P1qUuDeGWjowFSe6chUVVRzDrZbalrvpwwoGgIu8yxYx0p7sYRvOXBhE-siGbAeOEok5VcxPStUt4K0PMLatzqrEjNOchumIUjH-x-1olTwTuVt2cLf-bdaS-sB-PDDIkeOOvc405Gbg87pp1BuIJP92shzt41LbV-LoojyoXkH"/>
+</a>
+<a class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center border border-white/10 active:border-[#E9C400]" href="https://wa.me/972553021466" target="_blank">
+<img alt="WhatsApp" class="w-5 h-5 opacity-80" src="https://lh3.googleusercontent.com/aida/ADBb0ujaAtPLVBLIxsA5VtxjVFCOo6MRGEcUnaEasabXwFhptuFgSSQO3LMT4pVwDNgJbeoVrRyhbp4euv63QhKbMvKO3CuEva9iKcCECW_CbkKafRUnrZbMsulz0zswm89CIm2A4XFVnPFQToV_V5zQbXIhFTJTIGGHvkl9y-q9bbYAdzeLcQN0DCQH1xT2UiDzSxEL0WJqy8yuAPC84cvRiJvdf0mtoOCkrf2IRdVDxrM_DILM4nTs-jN6k9n6y_t9MYKwLZOQ_PxJ"/>
+</a>
+<a class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center border border-white/10 active:border-[#E9C400]" href="https://t.me/+IJM_EiJdSvI2ZTlk" target="_blank">
+<img alt="Telegram" class="w-5 h-5 opacity-80" src="https://lh3.googleusercontent.com/aida/ADBb0ujmvhjb6GS1psg_KjyOQJk0EuBsrBfXJayGPjy3Z21L2xLOKBoaFIUWBONuDQN-n69Fz8IT5DJw1JGY8-_i2uFyM5rPYyzqly8wNP57KqmNxTsaspAHb3b8IPcNScdNHx4albmzHyhwWKh8wi0aOyUbzU3i1BMcgUbK4ehjvkeVffQjugOv2QYY-ZbyeCuzgDT-omkD6Z0FSOa1Y3WfhTMsy8ut7RxzOsqNhIRwCZ5ac0LsvzVXjoycF9t08eoqInvUzjqFivuVxg"/>
+</a>
+</div>
+<div class="flex flex-wrap justify-center gap-6 text-[10px] font-black uppercase tracking-widest text-[#E5E2E1]/40 text-center">
+<a class="hover:text-[#EF3737]" href="#">Terms</a>
+<a class="hover:text-[#EF3737]" href="#">Privacy</a>
+<a class="hover:text-[#EF3737]" href="#">Responsible Gaming</a>
+<a class="hover:text-[#EF3737]" href="#">Contact</a>
+</div>
+<p class="text-[10px] text-[#E5E2E1]/20 uppercase tracking-[0.2em] font-black text-center">© 2024 7XL PREMIUM ULTIMATE POKER. ALL RIGHTS RESERVED.</p>
+</footer>
+<!-- Bottom Navigation Bar (Mobile & Sticky) -->
+<div class="fixed bottom-0 left-0 w-full flex justify-between items-stretch z-[55] border-t border-white/5 shadow-2xl">
+<a class="flex flex-col items-center justify-center bg-gradient-to-t from-[#EF3737] to-[#FF544E] text-white w-1/4 py-3 tap-target active:brightness-125 transition-all font-['Heebo'] font-black text-[10px] uppercase" href="https://7xlagents.com/registration/?agent=ag1230">
+<span class="material-symbols-outlined text-2xl mb-0.5">person_add</span>
+        הרשמה
+    </a>
+<a class="flex flex-col items-center justify-center bg-[#00a74c] text-white w-1/4 py-3 tap-target active:brightness-125 transition-all font-['Heebo'] font-black text-[10px] uppercase" href="https://download.good-game-service.com/mobile-page/7xl/en">
+<span class="material-symbols-outlined text-2xl mb-0.5">download</span>
+        הורדה
+    </a>
+<a class="flex flex-col items-center justify-center bg-[#25D366] text-white w-1/4 py-3 tap-target active:brightness-125 transition-all font-['Heebo'] font-black text-[10px] uppercase" href="https://wa.me/972553021466" target="_blank">
+<img alt="WhatsApp" class="w-6 h-6 mb-0.5" src="https://lh3.googleusercontent.com/aida/ADBb0ujaAtPLVBLIxsA5VtxjVFCOo6MRGEcUnaEasabXwFhptuFgSSQO3LMT4pVwDNgJbeoVrRyhbp4euv63QhKbMvKO3CuEva9iKcCECW_CbkKafRUnrZbMsulz0zswm89CIm2A4XFVnPFQToV_V5zQbXIhFTJTIGGHvkl9y-q9bbYAdzeLcQN0DCQH1xT2UiDzSxEL0WJqy8yuAPC84cvRiJvdf0mtoOCkrf2IRdVDxrM_DILM4nTs-jN6k9n6y_t9MYKwLZOQ_PxJ"/>
+        נציג
+    </a>
+<button class="flex flex-col items-center justify-center bg-[#131313] text-[#E5E2E1] w-1/4 py-3 tap-target active:bg-[#2A2A2A] transition-all font-['Heebo'] font-black text-[10px] uppercase" id="mobile-menu-trigger">
+<span class="material-symbols-outlined text-2xl mb-0.5">menu</span>
+        תפריט
+    </button>
+</div>
+<script>
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuOverlay = document.getElementById('menu-overlay');
+    const openMenuBtn = document.getElementById('open-menu');
+    const closeMenuBtn = document.getElementById('close-menu');
+    const menuTrigger = document.getElementById('mobile-menu-trigger');
+
+    function toggleMenu() {
+        mobileMenu.classList.toggle('translate-x-full');
+        mobileMenu.classList.toggle('active');
+        menuOverlay.classList.toggle('hidden');
+        document.body.classList.toggle('overflow-hidden');
+    }
+
+    openMenuBtn.addEventListener('click', toggleMenu);
+    closeMenuBtn.addEventListener('click', toggleMenu);
+    menuOverlay.addEventListener('click', toggleMenu);
+    menuTrigger.addEventListener('click', toggleMenu);
+
+    // Optional: Close menu on link click
+    mobileMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+            if (mobileMenu.classList.contains('active')) toggleMenu();
+        });
+    });
+</script>
+</body></html>
